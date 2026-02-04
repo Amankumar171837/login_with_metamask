@@ -1,0 +1,30 @@
+<div data-controller="metamask" class="min-h-screen flex items-center justify-center bg-gray-100 p-4">
+  <div class="bg-white p-8 rounded shadow-md w-full max-w-md text-center">
+    <h1 class="text-2xl font-bold mb-6">Login with Metamask</h1>
+    
+    <% if session[:user_id] %>
+      <div class="text-green-600 mb-4 bg-green-100 p-4 rounded">
+        <p class="font-bold">You are logged in!</p>
+        <p class="text-sm break-all mt-2">User ID: <%= session[:user_id] %></p>
+        <% if @current_user %>
+           <p class="text-xs text-gray-500 mt-1 break-all"><%= @current_user.eth_address %></p>
+        <% end %>
+      </div>
+      
+      <button onclick="fetch('/auth/logout', { method: 'DELETE', headers: { 'X-CSRF-Token': document.querySelector('[name=csrf-token]').content } }).then(() => window.location.reload())" 
+              class="bg-red-500 hover:bg-red-700 text-white font-bold py-2 px-4 rounded w-full">
+        Logout
+      </button>
+
+    <% else %>
+      <div data-metamask-target="status" class="mb-4 text-gray-600 text-sm"></div>
+      <button 
+        data-metamask-target="button" 
+        data-action="click->metamask#connect"
+        class="bg-orange-500 hover:bg-orange-700 text-white font-bold py-2 px-4 rounded flex items-center justify-center w-full transition duration-300">
+        <span class="mr-2">🦊</span>
+        <span>Connect Wallet</span>
+      </button>
+    <% end %>
+  </div>
+</div>
