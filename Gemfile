@@ -65,4 +65,4 @@ group :test do
   gem "selenium-webdriver"
 end
 
-gem "eth", "~> 0.5.11"
+gem "eth", "~> 0.5.17"
